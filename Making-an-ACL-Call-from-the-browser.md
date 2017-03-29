@@ -45,6 +45,20 @@ In the page that shows up, three fields next to three buttons can be seen.
   - The reader is in the list of allowed GUIDs of the READ ACL list of the field  - a pop up shows up with the value of the field.
   - The reader is not in the list of allowed GUIDs of the READ ACL list of the field  - a pop up shows up with the message "ACCESS DENIED".
 
-Use the following commands to disable the READ_WHITELIST for the reader
+Now to test the ACL controlled fields, we see that the name field for the "user@gns.name" account is already white-listed for the reader account "reader@gns.name"
+If on the web-page, we enter `name` for the `Read ACL` text, we see that we are allowed to read the value of the field (a popup appears with the value of the field - here "User")
+
+Now use the following command to disable the read white-list for the field name for the reader : 
+```bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample disable```
+
+Now on the web-page, we enter `name` for the `Read ACL` text, we see that we are not allowed to read the value of the field (a popup appears with the message "Access Denied")
+
+To enable the read white-list for the reader use the following command :
+```bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample enable```
+
+Now on the web-page, we enter `name` for the `Read ACL` text, we see that we are allowed to read the value of the field (a popup appears with the value of the field - here "User")
+
+We can use the following command to delete the user and reader accounts : 
+```bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample delete```
 
 
