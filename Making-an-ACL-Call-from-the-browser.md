@@ -17,16 +17,34 @@ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.
 ```
 {
     "name": "User",
+    "ID": "USER_123"
     "location": "work",
     "type": "USER",
     "status": "Employee",
     "contact": "0123456789",
-    "ID": "USER_123"
+    
 }
 ```
  
 sets a Read ACL on `name` and `ID` for the reader and removes the ACL on the fields `location`, `type`, `status`, `contact`.
 
 Now under the root folder of the repository, in the path : `examples/acl/`open the `index.html` file in your browser.
+
+<TODO: Insert CORS workaround>
+// Proceeding right now assuming CORS is working.
+
+
+In the page that shows up, three fields next to three buttons can be seen. 
+
+* For the 'Look up Alias' button, enter the alias of the account you want to look up. If the account exists, a pop up shows up with the GUID of the account, else an error message is shown.
+
+* For the 'Look up GUID' button, enter the GUID of the account you want to look up. If the GUID exists, a pop up shows up with the alias of the account, else an error message is shown.
+
+* For the 'Read ACL controlled field', enter the field whose value needs to be queried. 
+ Here two cases can happen -
+  - The reader is in the list of allowed GUIDs of the READ ACL list of the field  - a pop up shows up with the value of the field.
+  - The reader is not in the list of allowed GUIDs of the READ ACL list of the field  - a pop up shows up with the message "ACCESS DENIED".
+
+Use the following commands to disable the READ_WHITELIST for the reader
 
 
