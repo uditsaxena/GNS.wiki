@@ -9,7 +9,11 @@ Making sure that there are no other instances of the local server running, start
 Start a single node instance
 `bin/gpServer.sh -DgigapaxosConfig=conf/gnsserver.1local.properties start all`
 
-The following command creates a client and an account. It also creates the following fields for the account:
+The following command
+```
+bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample
+```
+ creates a client and an account. It also creates the following fields for the account:
 ```
 {
     "name": "User",
@@ -21,6 +25,8 @@ The following command creates a client and an account. It also creates the follo
 }
 ```
  
-sets a Read ACL on name and ID
-`bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample`
+sets a Read ACL on `name` and `ID` for the reader and removes the ACL on the fields `location`, `type`, `status`, `contact`.
+
+Now under the root folder of the repository, in the path : `examples/acl/`open the `index.html` file in your browser.
+
 
