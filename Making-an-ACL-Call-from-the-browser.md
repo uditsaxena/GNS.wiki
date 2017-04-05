@@ -28,7 +28,7 @@ $ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.c
 }
 ```
 
-During initialization, a Read ACL for the client is added on the fields `name` and `id` and the ACL on the fields `location`, `type`, `status`, `contact` is removed. This implies that the client can now only read the `name` and `id` and cannot read the other fields - `location`, `contact`, `type`, and `status`.
+During initialization, a Read ACL for the reader is added on the fields `name` and `id` and the ACL on the fields `location`, `type`, `status`, `contact` is removed. This implies that the reader can now only read the `name` and `id` and cannot read the other fields - `location`, `contact`, `type`, and `status`.
 
 Now under the root folder of the repository, in the path : `examples/acl/`open the `index.html` file in your browser.
 
