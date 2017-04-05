@@ -5,6 +5,7 @@ The **Getting Started** wiki page helps you obtain GNS, and run  single node loc
 
 ### Start GNS : Single node local GNS server
 Making sure that there are no other instances of the local server running, start a single node local server.
+A mongoDb instance is not required as an in-memory database is used for the purposes of the demo. But for this to work with a mongoDb instance the flag `IN_MEMORY_DB` should be set to `false`.
 
 Start a single node instance using the following configuration file found under the `conf` folder: `gnsserver.1webaclexample.local.properties`
 
