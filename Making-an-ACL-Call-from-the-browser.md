@@ -9,12 +9,12 @@ Making sure that there are no other instances of the local server running, start
 Start a single node instance using the following configuration file found under the `conf` folder: `gnsserver.1webaclexample.local.properties`
 
 ```
-[1] bin/gpServer.sh -DgigapaxosConfig=conf/gnsserver.1webaclexample.local.properties start all
+$ bin/gpServer.sh -DgigapaxosConfig=conf/gnsserver.1webaclexample.local.properties start all
 ```
 
 The following command
 ```
-[2] bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample
+$ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample
 ```
  creates a reader GUID - `reader@gns.name` and an account GUID `user@gns.name`. It also creates the following fields for the account:
 ```
@@ -28,7 +28,7 @@ The following command
 }
 ```
 
-During initialization `([2])`, a Read ACL for the client is added on the fields `name` and `id` and the ACL on the fields `location`, `type`, `status`, `contact` is removed. This implies that the client can now only read the `name` and `id` and cannot read the other fields - `location`, `contact`, `type`, and `status`.
+During initialization, a Read ACL for the client is added on the fields `name` and `id` and the ACL on the fields `location`, `type`, `status`, `contact` is removed. This implies that the client can now only read the `name` and `id` and cannot read the other fields - `location`, `contact`, `type`, and `status`.
 
 Now under the root folder of the repository, in the path : `examples/acl/`open the `index.html` file in your browser.
 
@@ -53,26 +53,26 @@ In the page that shows up, three fields next to three buttons can be seen.
 To add any the `reader@gns.name` GUID to the READ ACL list of a field where it currently is not added, the following command can be used. 
 
 ```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample <field_name> add
+$ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample <field_name> add
 ```
 Where `<field_name>` could be any of the fields which do not have the GUID in their READ ACL list. 
 
 For example, to add the reader GUID to the READ ACL list of the field `location` the following command is used:
 ```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample location add
+$ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample location add
 ```
 
 Now on the page, on entering `location` for the `Read ACL` text, we see that we are now allowed to read the value of the field.
 
 To remove the reader from the READ ACL list of the field location, run 
 ```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample location remove
+$ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample location remove
 ```
 Now on the page, on entering `location` for the `Read ACL` text, we see that we are not allowed to read the value of the field.
 
 Thus, the command : 
 ```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample 
+$ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample 
 ```
 with the arguments : `<field_name> <add/remove>`
 can be used to add/remove the reader GUID from the READ ACL list of the `field_name
@@ -80,11 +80,11 @@ can be used to add/remove the reader GUID from the READ ACL list of the `field_n
 At the end, use the following command to delete the user and reader accounts : 
 
 ```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample delete
+$ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample delete
 ```
 
 
 The GNS server can be stopped by : 
 ```
-bin/gpServer.sh stop all
+$ bin/gpServer.sh stop all
 ```
