@@ -47,6 +47,7 @@ In the page that shows up, five buttons can be seen.
   - The alias "reader@gns.name" is not in the list of allowed GUIDs of the READ ACL list of the field  - a pop up shows up with the message "ACCESS DENIED". 
     - In this case, if the field key `location` (or any one of `contact`, `type` or `status`) is entered, a message is shown `Access Denied`. This is because the reader is not in the READ ACL list of the GUIDs for the field `location`, `contact`, `type` and `status`. 
 
+The section `Toggle ACL for the fields` can be used to toggle whether the reader's alias is present in the READ ACL of a particular field.
 
 To toggle the presence of the alias "reader@gns.name" in the READ ACL of any field the next two input - buttons can be used. 
 
@@ -56,7 +57,8 @@ Now on the page, on entering `location` for the `Read ACL` text, we see that the
 
 For the button "Remove reader to field's ACL", enter any of the fields `name` or `id` in the input area to remove the reader alias "reader@gns.name" from the READ ACL of that particular field. If the field's ACL already does not contain the reader's alias, no change will be made and no error is thrown.
 
-Now on the page, on entering `name` for the `Read ACL` text, we see that the reader now cannot read the value of the field. Similarly on entering any field key (`name`,`id`,`location`,`type`, `status` or `contact`), the reader cannot read that particular field anymore as it is removed from the READ ACL of that particular field.
+Now on the page, on entering `name` for the `Read ACL` text, we see that the reader now cannot read the value of the field. Similarly on entering any field key (`name`,`id`,`location`,`type`, `status` or `contact`), the reader cannot read that particular field anymore as it is removed from the READ ACL of that particular field. 
+If we enter `location` here again, the reader is removed from the READ ACL of the field `location` again and the reader is not allowed to read the field.
 
 The GNS server can be stopped by : 
 ```
