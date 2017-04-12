@@ -35,55 +35,28 @@ Now under the root folder of the repository, in the path : `examples/acl/`open t
 
 In the page that shows up, five buttons can be seen. 
 
-* For the `Fetch GUID from Alias` button, enter the alias of the account you want to look up. If the account exists, a pop up shows up with the GUID of the account, else an `Error !` message is shown.
- Here enter `user@gns.name` and press the button : `Fetch GUID from Alias`. A value is shown below as using the label `GUID`. This is the GUID of the alias. If no such alias exists, the message `Error !` is shown.
+* After you press the `Fetch GUID for Alias: "user@gns.name"` button, a value is shown below as using the label `GUID`. This is the GUID of the alias: "user@gns.name". 
 
-* For the `Fetch Alias from GUID` button, enter the GUID of the account you want to look up. For this case, use the value of the GUID which can be obtained by entering the alias `user@gns.name` and copying and pasting that value in the input field to the button `Fetch Alias from GUID`. If the GUID exists, a message up shows up with the alias of the account, else an `Error !` message is shown.
-
-* To see the populated fields for the alias `user@gns.name`, use the `Get Record Data` button to fetch the fields. These show at the bottom of the box. These values can be used to see the field names.
+* To see the populated fields for the alias `user@gns.name`, use the `Get record data for Alias: "user@gns.name"` button to fetch the fields. These show at the bottom of the box. These values can be used to see the field names.
 
 * For the 'Read ACL controlled field', enter the field whose value needs to be queried. 
  Here two cases can happen -
-  - The reader is in the list of allowed GUIDs of the READ ACL list of the field  - a pop up shows up with the value of the field. 
-    - In our case, if the field key `name` (or `id`) is entered, the field value shows up below, with the value of the field (`John Doe` in our case for the field key `name` and `ES_JD_123` for the field key `id`). This is because the reader is in the READ ACL list of the GUIDs for the field `name` and `id`. 
+  - The alias "reader@gns.name" is in the list of allowed GUIDs of the READ ACL list of the field  - the value of the field is displayed at the bottom of the box. 
+    - In the present case, if the field key `name` (or `id`) is entered, the field value shows up below, with the value of the field (`John Doe` in our case for the field key `name` and `ES_JD_123` for the field key `id`). This is because the alias "reader@gns.name" is in the READ ACL list of the GUIDs for the field `name` and `id`. 
 
-  - The reader is not in the list of allowed GUIDs of the READ ACL list of the field  - a pop up shows up with the message "ACCESS DENIED". 
-    - In our case, if the field key `location` (or any one of `contact`, `type` or `status`) is entered, a message is shown `Access Denied`. This is because the reader is not in the READ ACL list of the GUIDs for the field `location`, `contact`, `type` and `status`. 
+  - The alias "reader@gns.name" is not in the list of allowed GUIDs of the READ ACL list of the field  - a pop up shows up with the message "ACCESS DENIED". 
+    - In this case, if the field key `location` (or any one of `contact`, `type` or `status`) is entered, a message is shown `Access Denied`. This is because the reader is not in the READ ACL list of the GUIDs for the field `location`, `contact`, `type` and `status`. 
 
 
-To add any the `reader@gns.name` GUID to the READ ACL list of a field where it currently is not added, the following command can be used. 
+To toggle the presence of the alias "reader@gns.name" in the READ ACL of any field the next two input - buttons can be used. 
 
-```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample <field_name> add
-```
-Where `<field_name>` could be any of the fields which do not have the GUID in their READ ACL list. 
+For the button "Add reader to field's ACL", enter any of the fields `location`, `status`, `type` or `contact` in the input area to add the reader alias "reader@gns.name" to the READ ACL of that particular field. If the field's ACL already contains the reader's alias, no change will be made and no error is thrown.
 
-For example, to add the reader GUID to the READ ACL list of the field `location` the following command is used:
-```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample location add
-```
+Now on the page, on entering `location` for the `Read ACL` text, we see that the reader is now allowed to read the value of the field. Similarly on entering any field key (`name`,`id`,`location`,`type`, `status` or `contact`), the reader is allowed to read that particular field as it is added to the READ ACL of that particular field.
 
-Now on the page, on entering `location` for the `Read ACL` text, we see that we are now allowed to read the value of the field.
+For the button "Remove reader to field's ACL", enter any of the fields `name` or `id` in the input area to remove the reader alias "reader@gns.name" from the READ ACL of that particular field. If the field's ACL already does not contain the reader's alias, no change will be made and no error is thrown.
 
-To remove the reader from the READ ACL list of the field location, run 
-```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample location remove
-```
-Now on the page, on entering `location` for the `Read ACL` text, we see that we are not allowed to read the value of the field.
-
-Thus, the command : 
-```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample 
-```
-with the arguments : `<field_name> <add/remove>`
-can be used to add/remove the reader GUID from the READ ACL list of the `field_name
-
-At the end, use the following command to delete the user and reader accounts : 
-
-```
-bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample delete
-```
-
+Now on the page, on entering `name` for the `Read ACL` text, we see that the reader now cannot read the value of the field. Similarly on entering any field key (`name`,`id`,`location`,`type`, `status` or `contact`), the reader cannot read that particular field anymore as it is removed from the READ ACL of that particular field.
 
 The GNS server can be stopped by : 
 ```
