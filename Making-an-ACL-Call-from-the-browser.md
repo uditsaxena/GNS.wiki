@@ -17,7 +17,7 @@ The following command
 ```
 bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.gnsclient.examples.ClientWebACLExample
 ```
- creates a reader GUID - `reader@gns.name` and an account GUID `user@gns.name`. It also creates the following fields for the account:
+ creates a reader GUID with the alias - `reader@gns.name` and an account GUID with the alias - `user@gns.name`. It also creates the following fields for the account:
 ```
 {
     "name" : "John Doe",
