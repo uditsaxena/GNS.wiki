@@ -54,13 +54,13 @@ To toggle the presence of the alias `reader@gns.name` in the READ ACL of any fie
 To allow the reader access to the field , the button `Add reader to field's ACL` can be used. Enter any of the fields `location`, `status`, `type` or `contact` in the input area to add the reader alias `reader@gns.name` to the READ ACL of that particular field. If the field's ACL already contains the reader's alias, the field will remain accessible.
 
 On entering `location` for the input button `Add reader to field's ACL`, we can now allow the reader read access on the field `location`. 
-Now on the page, on entering `location` for the `Read ACL Controlled field value` text input, we see that the reader is now allowed to read the value of the field. Similarly on entering any field key (`name`,`id`,`type`, `status` or `contact`), the reader is allowed to read that particular field as it is added to the READ ACL of that particular field.
+Now on the page, on entering `location` for the `Read ACL Controlled field value` text input, we see that the reader is now allowed to read the value of the field. Similarly on entering any field key (`name`,`id`,`type`, `status` or `contact`) in the input field for `Read ACL Controlled field value`, the reader is allowed to read that particular field as it is added to the READ ACL of that particular field.
 
 To remove reader access to the field , the button `Remove reader from field's ACL` can be used. Enter any of the fields `name` or `id` in the input area to remove the reader alias `reader@gns.name` from the READ ACL of that particular field. If the field's ACL already does not contain the reader's alias, the field will remain inaccessible.
 
 On entering `location` for the input button `Remove reader from field's ACL`, we can now remove the reader's read access on the field `location`. 
 Similarly, on entering `name` for the input button `Remove reader from field's ACL`, we can now remove the reader's read access on the field `name`. 
-Now on the page, on entering `name` or `location` for the `Read ACL Controlled field value` text input, we see that the reader now cannot read the value of the field. Similarly on entering any field key (`id`,`type`, `status` or `contact`), the reader cannot read that particular field anymore as it is removed from the READ ACL of that particular field. 
+Now on the page, on entering `name` or `location` for the `Read ACL Controlled field value` text input, we see that the reader now cannot read the value of the field. Similarly on entering any field key (`id`,`type`, `status` or `contact`) in the input field for `Remove reader from field's ACL`, the reader cannot read that particular field anymore as it is removed from the READ ACL of that particular field. 
 
 ### Stopping the server
 
