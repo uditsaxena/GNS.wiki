@@ -29,36 +29,40 @@ bin/gpClient.sh -DgigapaxosConfig=conf/gnsclient.1local.properties edu.umass.cs.
 }
 ```
 
-During initialization, a Read ACL for the reader is added on the fields `name` and `id` and the ACL on the fields `location`, `type`, `status`, `contact` is removed. This implies that the reader can now only read the `name` and `id` and cannot read the other fields - `location`, `contact`, `type`, and `status`.
+During initialization, the reader is added to the Read ACL list for the fields `name` and `id` and is removed from the READ ACL list of the fields `location`, `type`, `status`, `contact`. This implies that the reader can now only read the `name` and `id` and cannot read the other fields - `location`, `contact`, `type`, and `status`.
 
-Now under the root folder of the repository, in the path : `examples/acl/`open the `index.html` file in your browser.
+Now under the root folder of the repository, in the path : `examples/acl/` open the `index.html` file in your browser.
 
-In the page that shows up, five buttons can be seen. 
+In the page that shows up, multiple options can be seen. 
 
-* After you press the `Fetch GUID for Alias: "user@gns.name"` button, a value is shown below as using the label `GUID`. This is the GUID of the alias: "user@gns.name". 
+* The `Fetch GUID for Alias: "user@gns.name"` button is used to fetch the GUID for the alias: `user@gns.name` After you press the `Fetch GUID for Alias: "user@gns.name"` button, a value is shown below as using the label `GUID`. This is the GUID of the alias: `user@gns.name`. 
 
-* To see the populated fields for the alias `user@gns.name`, use the `Get record data for Alias: "user@gns.name"` button to fetch the fields. These show at the bottom of the box. These values can be used to see the field names.
+* To see the populated fields for the alias `user@gns.name`, use the `Get record data for Alias: "user@gns.name"` button to fetch the fields. After they are fetched, these are shown at the bottom of the box. These values can be used to see the field keys.
 
-* For the 'Read ACL controlled field', enter the field whose value needs to be queried. 
+* For the `Read ACL controlled field`, enter the field whose value needs to be queried. 
  Here two cases can happen -
-  - The alias "reader@gns.name" is in the list of allowed GUIDs of the READ ACL list of the field  - the value of the field is displayed at the bottom of the box. 
-    - In the present case, if the field key `name` (or `id`) is entered, the field value shows up below, with the value of the field (`John Doe` in our case for the field key `name` and `ES_JD_123` for the field key `id`). This is because the alias "reader@gns.name" is in the READ ACL list of the GUIDs for the field `name` and `id`. 
+  - The reader alias `reader@gns.name` is in the list of allowed GUIDs of the READ ACL list of the field (the value of the field is displayed at the bottom of the box). In this case, the value of the field is shown as the reader alias is allowed access to the field.
+    - In the present case, if the field key `name` (or `id`) is entered, the field value shows up below, with the value of the field (`John Doe` in our case for the field key `name` and `ES_JD_123` for the field key `id`). This is because the alias `reader@gns.name` is in the READ ACL list of the GUIDs for the field `name` and `id`. 
 
-  - The alias "reader@gns.name" is not in the list of allowed GUIDs of the READ ACL list of the field  - a pop up shows up with the message "ACCESS DENIED". 
-    - In this case, if the field key `location` (or any one of `contact`, `type` or `status`) is entered, a message is shown `Access Denied`. This is because the reader is not in the READ ACL list of the GUIDs for the field `location`, `contact`, `type` and `status`. 
+  - The reader alias `reader@gns.name` is not in the list of allowed GUIDs of the READ ACL list of the field. In this case, the value of the field is not shown as the reader alias is not allowed access to the field. Instead a message stating `Access Denied` is shown.
+    - In this case, if the field key `location` (or any one of `contact`, `type` or `status`) is entered, the message `Access Denied` is shown. This is because the reader is not in the READ ACL list of the GUIDs for the field `location`, `contact`, `type` and `status`. 
 
 The section `Toggle ACL for the fields` can be used to toggle whether the reader's alias is present in the READ ACL of a particular field.
 
-To toggle the presence of the alias "reader@gns.name" in the READ ACL of any field the next two input - buttons can be used. 
+To toggle the presence of the alias `reader@gns.name` in the READ ACL of any field the next two input - buttons can be used. 
 
-For the button "Add reader to field's ACL", enter any of the fields `location`, `status`, `type` or `contact` in the input area to add the reader alias "reader@gns.name" to the READ ACL of that particular field. If the field's ACL already contains the reader's alias, no change will be made and no error is thrown.
+To allow the reader access to the field , the button `Add reader to field's ACL` can be used. Enter any of the fields `location`, `status`, `type` or `contact` in the input area to add the reader alias `reader@gns.name` to the READ ACL of that particular field. If the field's ACL already contains the reader's alias, the field will remain accessible.
 
-Now on the page, on entering `location` for the `Read ACL` text, we see that the reader is now allowed to read the value of the field. Similarly on entering any field key (`name`,`id`,`location`,`type`, `status` or `contact`), the reader is allowed to read that particular field as it is added to the READ ACL of that particular field.
+On entering `location` for the input button `Add reader to field's ACL`, we can now allow the reader read access on the field `location`. 
+Now on the page, on entering `location` for the `Read ACL Controlled field value` text input, we see that the reader is now allowed to read the value of the field. Similarly on entering any field key (`name`,`id`,`location`,`type`, `status` or `contact`), the reader is allowed to read that particular field as it is added to the READ ACL of that particular field.
 
-For the button "Remove reader to field's ACL", enter any of the fields `name` or `id` in the input area to remove the reader alias "reader@gns.name" from the READ ACL of that particular field. If the field's ACL already does not contain the reader's alias, no change will be made and no error is thrown.
+To remove reader access to the field , the button `Remove reader from field's ACL` can be used. Enter any of the fields `name` or `id` in the input area to remove the reader alias `reader@gns.name` from the READ ACL of that particular field. If the field's ACL already does not contain the reader's alias, the field will remain inaccessible.
 
-Now on the page, on entering `name` for the `Read ACL` text, we see that the reader now cannot read the value of the field. Similarly on entering any field key (`name`,`id`,`location`,`type`, `status` or `contact`), the reader cannot read that particular field anymore as it is removed from the READ ACL of that particular field. 
-If we enter `location` here again, the reader is removed from the READ ACL of the field `location` again and the reader is not allowed to read the field.
+On entering `location` for the input button `Remove reader from field's ACL`, we can now remove the reader's read access on the field `location`. 
+Similarly, on entering `name` for the input button `Remove reader from field's ACL`, we can now remove the reader's read access on the field `name`. 
+Now on the page, on entering `name` or `location` for the `Read ACL Controlled field value` text input, we see that the reader now cannot read the value of the field. Similarly on entering any field key (`id`,`location`,`type`, `status` or `contact`), the reader cannot read that particular field anymore as it is removed from the READ ACL of that particular field. 
+
+### Stopping the server
 
 The GNS server can be stopped by : 
 ```
